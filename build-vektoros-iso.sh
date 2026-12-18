@@ -130,9 +130,7 @@ python
 python-pip
 nodejs
 npm
-heroic-games-launcher
 prismlauncher
-protonup-qt
 EOF
 # Supprimer les doublons éventuels
 sort -u "$PROFILE_DIR/packages.x86_64" -o "$PROFILE_DIR/packages.x86_64"
