@@ -15,6 +15,8 @@ name: Build VektorOS 26.1 Gaming Reassembled ISO
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "release/next"
     tags:
       - "v*"
 
