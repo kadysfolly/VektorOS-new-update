@@ -338,7 +338,7 @@ kwin4_effect_blurEnabled=true
 EOF
 
 # Plasma panel flottant style Windows 11
-mkdir -p "$AIROOTFS/home/$OS_USER/.local/share/plasma/layout-templates"
+mkdir -p "$AIROOTFS/home/$OS_USER/.local/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents"
 cat > "$AIROOTFS/home/$OS_USER/.local/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js" <<'EOF'
 var panel = new Panel()
 panel.location = "bottom"
