@@ -45,23 +45,29 @@ jobs:
             bash -c "chmod +x /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh && /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh"
           ls -lh out/
 
-      - name: Découper l'ISO en parties < 1.8 Go (limite GitHub Releases)
-        if: always()
+      - name: Préparer les fichiers pour GitHub Releases
         run: |
+          set -euo pipefail
           cd out
-          ISO_FILE=$(ls *.iso | head -1)
-          if [ -f "$ISO_FILE" ]; then
-            SIZE=$(stat -c%s "$ISO_FILE")
-            SIZE_GB=$(echo "scale=2; $SIZE / 1024 / 1024 / 1024" | bc)
-            echo "ISO détectée : $ISO_FILE (${SIZE_GB} Go)"
-            if [ "$SIZE" -gt 1932735283 ]; then
-              echo "ISO > 1.8 Go → Découpage en parties de 1.8 Go max..."
-              split -b 1800M "$ISO_FILE" "${ISO_FILE}."
-              ls -lh *.part* || true
-            else
-              echo "ISO <= 1.8 Go → Pas de découpage nécessaire."
-            fi
+          shopt -s nullglob
+          ISO_FILES=( *.iso )
+          if [ "${#ISO_FILES[@]}" -ne 1 ]; then
+            echo "::error::Une et une seule ISO doit être produite (trouvé: ${#ISO_FILES[@]})."
+            exit 1
           fi
+
+          ISO_FILE="${ISO_FILES[0]}"
+          SIZE=$(stat -c%s "$ISO_FILE")
+          echo "ISO détectée : $ISO_FILE ($(numfmt --to=iec-i --suffix=B "$SIZE"))"
+          if [ "$SIZE" -gt 1932735283 ]; then
+            echo "ISO > 1.8 Go : découpage en parties de 1.8 Go max..."
+            split --bytes=1800M --numeric-suffixes=0 --suffix-length=2 -- "$ISO_FILE" "${ISO_FILE}.part"
+            rm -- "$ISO_FILE"
+            sha256sum -- *.part* > SHA256SUMS.txt
+          else
+            sha256sum -- "$ISO_FILE" > SHA256SUMS.txt
+          fi
+          ls -lh
 
       - name: Publier les parties ISO dans GitHub Releases
         uses: softprops/action-gh-release@v2
