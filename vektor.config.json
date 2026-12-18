@@ -1,0 +1,52 @@
+{
+  "username": "Joueur",
+  "hostname": "vektor-gaming",
+  "accent": "cobalt",
+  "wallpaper": "vektor-verre",
+  "taskbarAlign": "center",
+  "transparency": true,
+  "animations": true,
+  "gameMode": false,
+  "autoGameMode": true,
+  "showFpsOverlay": false,
+  "zramEnabled": true,
+  "usbPreload": true,
+  "cpuGovernor": "performance",
+  "volume": 72,
+  "brightness": 95,
+  "wifiEnabled": true,
+  "bluetoothEnabled": true,
+  "fastBoot": false,
+  "micaEffects": true,
+  "acrylicBlur": true,
+  "perAppTransparency": true,
+  "defaultBrowser": "chrome",
+  "browsers": {
+    "primary": "google-chrome",
+    "alternative": "morrowbrowser"
+  },
+  "wallpapers": [
+    "vektor-verre",
+    "crête-alpine"
+  ],
+  "gaming": {
+    "gameModeProfile": "ultra",
+    "zramSize": "auto",
+    "cpuGovernor": "performance",
+    "protonGE": true,
+    "asphaltLegendsUnite": true,
+    "minecraft": true,
+    "gta5": true,
+    "fortnite": true,
+    "motogp26": true
+  },
+  "vektorAppModules": {
+    "biosEditor": true,
+    "hardwareDiagnostic": true,
+    "powerProfiles": true,
+    "modManager": true,
+    "networkAntiLag": true,
+    "ramCleaner": true,
+    "shadowPlayRecorder": true
+  }
+}
