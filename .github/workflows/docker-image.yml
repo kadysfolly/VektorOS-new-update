@@ -42,7 +42,7 @@ jobs:
             -e OUT_DIR=/repo/out \
             -e WORK_DIR=/tmp/vektor-work \
             archlinux:latest \
-            bash -c "chmod +x /repo/build-vektoros-iso.sh && /repo/build-vektoros-iso.sh"
+            bash -c "chmod +x /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh && /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh"
           ls -lh out/
 
       - name: Découper l'ISO en parties < 1.8 Go (limite GitHub Releases)
