@@ -56,7 +56,8 @@ jobs:
             echo "ISO détectée : $ISO_FILE (${SIZE_GB} Go)"
             if [ "$SIZE" -gt 1932735283 ]; then
               echo "ISO > 1.8 Go → Découpage en parties de 1.8 Go max..."
-              split -b 1800M "$ISO_FILE" "${ISO_FILE}."
+              split -b 1800M --numeric-suffixes=0 --suffix-length=2 "$ISO_FILE" "${ISO_FILE}.part"
+              rm "$ISO_FILE"
               ls -lh *.part* || true
             else
               echo "ISO <= 1.8 Go → Pas de découpage nécessaire."
