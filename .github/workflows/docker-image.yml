@@ -54,12 +54,13 @@ jobs:
             SIZE=$(stat -c%s "$ISO_FILE")
             SIZE_GB=$(echo "scale=2; $SIZE / 1024 / 1024 / 1024" | bc)
             echo "ISO détectée : $ISO_FILE (${SIZE_GB} Go)"
-            if [ "$SIZE" -gt 1932735283 ]; then
-              echo "ISO > 1.8 Go → Découpage en parties de 1.8 Go max..."
-              split -b 1800M "$ISO_FILE" "${ISO_FILE}."
+            if [ "$SIZE" -gt 1992294400 ]; then
+              echo "ISO > 1.9 Go → Découpage en parties de 1.9 Go max..."
+              split -b 1900M -d -a 2 "$ISO_FILE" "${ISO_FILE}.part"
+              rm -f "$ISO_FILE"
               ls -lh *.part* || true
             else
-              echo "ISO <= 1.8 Go → Pas de découpage nécessaire."
+              echo "ISO <= 1.9 Go → Pas de découpage nécessaire."
             fi
           fi
 
