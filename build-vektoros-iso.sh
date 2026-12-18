@@ -543,6 +543,7 @@ iso_application="VektorOS 26.1 Gaming Reassembled Live/Install"
 install_dir="arch"
 arch="x86_64"
 pacman_conf="pacman.conf"
+bootmodes=('bios.syslinux' 'uefi.systemd-boot')
 EOF
 chmod +x "$PROFILE_DIR/profiledef.sh"
 
