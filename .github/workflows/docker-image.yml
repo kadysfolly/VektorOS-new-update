@@ -50,8 +50,10 @@ jobs:
         if: always()
         run: |
           cd out
-          ISO_FILE=$(ls *.iso | head -1)
-          if [ -f "$ISO_FILE" ]; then
+          shopt -s nullglob
+          ISO_FILES=( *.iso )
+          if [ "${#ISO_FILES[@]}" -gt 0 ]; then
+            ISO_FILE="${ISO_FILES[0]}"
             SIZE=$(stat -c%s "$ISO_FILE")
             SIZE_GB=$(echo "scale=2; $SIZE / 1024 / 1024 / 1024" | bc)
             echo "ISO détectée : $ISO_FILE (${SIZE_GB} Go)"
@@ -62,6 +64,9 @@ jobs:
             else
               echo "ISO <= 1.8 Go → Pas de découpage nécessaire."
             fi
+            sha256sum *.iso *.part* 2>/dev/null > SHA256SUMS.txt || sha256sum *.iso > SHA256SUMS.txt
+          else
+            echo "Aucune ISO générée."
           fi
 
       - name: Publier les parties ISO dans GitHub Releases

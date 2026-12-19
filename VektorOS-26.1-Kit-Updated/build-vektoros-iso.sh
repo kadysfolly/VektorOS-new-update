@@ -58,9 +58,7 @@ gamemode
 lib32-gamemode
 mangohud
 lib32-mangohud
-heroic-games-launcher
 prismlauncher
-protonup-qt
 flatpak
 EOF
 sort -u "$PROFILE_DIR/packages.x86_64" -o "$PROFILE_DIR/packages.x86_64"
