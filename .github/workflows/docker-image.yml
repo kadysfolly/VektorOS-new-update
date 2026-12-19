@@ -44,6 +44,11 @@ jobs:
             -e WORK_DIR=/tmp/vektor-work \
             archlinux:latest \
             bash -c "chmod +x /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh && /repo/VektorOS-26.1-Kit-Updated/build-vektoros-iso.sh"
+          shopt -s nullglob
+          ISO_FILES=(out/*.iso)
+          if [ "${#ISO_FILES[@]}" -gt 0 ]; then
+            mv "${ISO_FILES[0]}" "out/vektoros-26.1-gaming-reassembled-x86_64.iso"
+          fi
           ls -lh out/
 
       - name: Découper l'ISO en parties < 1.8 Go (limite GitHub Releases)
@@ -59,7 +64,8 @@ jobs:
             echo "ISO détectée : $ISO_FILE (${SIZE_GB} Go)"
             if [ "$SIZE" -gt 1932735283 ]; then
               echo "ISO > 1.8 Go → Découpage en parties de 1.8 Go max..."
-              split -b 1800M "$ISO_FILE" "${ISO_FILE}."
+              split -b 1800M -d -a 2 "$ISO_FILE" "${ISO_FILE}.part"
+              rm -f "$ISO_FILE"
               ls -lh *.part* || true
             else
               echo "ISO <= 1.8 Go → Pas de découpage nécessaire."
